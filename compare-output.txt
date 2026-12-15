@@ -1,0 +1,30 @@
+MATCH  Q1 running total (SUM OVER)  (270 rows)
+MATCH  Q2 7-day moving average (AVG OVER ROWS)  (270 rows)
+MATCH  Q3 day-over-day change (LAG)  (270 rows)
+MATCH  Q4 rank per day (RANK)  (270 rows)
+MATCH  Q5 best day per store (ROW_NUMBER)  (3 rows)
+MATCH  Q6 month-over-month (CTE + LAG)  (9 rows)
+
+6 of 6 queries match their pandas version
+
+Best day per store:
+     store   best_day  sales
+   Chennai 2026-05-24  35344
+Coimbatore 2026-05-03  23720
+   Madurai 2026-06-27  16424
+
+Month-over-month:
+     store   month  month_sales  previous_month  mom_change_pct
+   Chennai 2026-04       779155             NaN             NaN
+   Chennai 2026-05       846347        779155.0             8.6
+   Chennai 2026-06       775005        846347.0            -8.4
+Coimbatore 2026-04       528966             NaN             NaN
+Coimbatore 2026-05       553591        528966.0             4.7
+Coimbatore 2026-06       522729        553591.0            -5.6
+   Madurai 2026-04       357698             NaN             NaN
+   Madurai 2026-05       376200        357698.0             5.2
+   Madurai 2026-06       362217        376200.0            -3.7
+
+Days each store ranked 1st:
+store
+Chennai    90
